@@ -1,0 +1,32 @@
+{% extends 'admin/base.html' %}
+{% block title %}Products — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Products</h1>
+  <a href="/admin/products/add" class="btn btn-green">+ Add Product</a>
+</div>
+<div class="card">
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Icon</th><th>Name</th><th>Category</th><th>Price</th><th>Unit</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td style="font-size:1.5rem;">{{ p.image_emoji }}</td>
+        <td><strong>{{ p.name }}</strong>{% if p.badge %} <span style="font-size:0.7rem;background:var(--amber);color:#fff;padding:0.15rem 0.5rem;border-radius:10px;margin-left:0.4rem;">{{ p.badge }}</span>{% endif %}</td>
+        <td>{{ p.category }}</td>
+        <td>₹{{ "%.0f"|format(p.price) }}</td>
+        <td>{{ p.unit }}</td>
+        <td>{{ p.stock }}</td>
+        <td><span class="badge {{ 'badge-confirmed' if p.active else 'badge-cancelled' }}">{{ 'Active' if p.active else 'Hidden' }}</span></td>
+        <td style="display:flex;gap:0.4rem;">
+          <a href="/admin/products/edit/{{ p.id }}" class="btn btn-amber btn-sm">Edit</a>
+          <a href="/admin/products/delete/{{ p.id }}" class="btn btn-red btn-sm" onclick="return confirm('Remove this product?')">Hide</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

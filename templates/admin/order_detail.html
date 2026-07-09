@@ -1,0 +1,80 @@
+{% extends 'admin/base.html' %}
+{% block title %}Order #{{ order.id }} — Admin{% endblock %}
+{% block extra_head %}
+<style>
+.order-detail-layout { display:grid; grid-template-columns:1fr 320px; gap:1.5rem; }
+.customer-details-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; font-size:0.88rem; }
+@media (max-width:700px) {
+  .order-detail-layout { grid-template-columns:1fr; }
+  .customer-details-grid { grid-template-columns:1fr; }
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Order #{{ order.id }}</h1>
+  <a href="/admin/orders" class="btn" style="background:#f0ead8;color:var(--earth);">← Back to Orders</a>
+</div>
+<div class="order-detail-layout">
+  <div>
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:1rem;">Customer Details</h3>
+      <div class="customer-details-grid">
+        <div><span style="color:var(--muted);display:block;font-size:0.75rem;">Name</span>{{ order.customer_name }}</div>
+        <div><span style="color:var(--muted);display:block;font-size:0.75rem;">Phone</span><a href="tel:{{ order.customer_phone }}" style="color:var(--moss);">{{ order.customer_phone }}</a></div>
+        <div><span style="color:var(--muted);display:block;font-size:0.75rem;">Email</span>{{ order.customer_email }}</div>
+        <div><span style="color:var(--muted);display:block;font-size:0.75rem;">Pincode</span>{{ order.pincode }}</div>
+        <div style="grid-column:1/-1;"><span style="color:var(--muted);display:block;font-size:0.75rem;">Delivery Address</span>{{ order.address }}</div>
+        {% if order.notes %}<div style="grid-column:1/-1;"><span style="color:var(--muted);display:block;font-size:0.75rem;">Notes</span>{{ order.notes }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:1rem;">Items Ordered</h3>
+      <table>
+        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for item in order.items %}
+          <tr>
+            <td>{{ item.product.image_emoji }} {{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ "%.0f"|format(item.price_at_order) }}</td>
+            <td><strong>₹{{ "%.0f"|format(item.price_at_order * item.quantity) }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="text-align:right;padding-top:1rem;font-size:1.1rem;font-weight:700;border-top:2px solid #f0ead8;margin-top:0.5rem;">
+        Total: ₹{{ "%.0f"|format(order.total_amount) }}
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:1rem;">Order Status</h3>
+      <div style="margin-bottom:1rem;">
+        <span class="badge badge-{{ order.status.lower() }}" style="font-size:0.85rem;padding:0.3rem 0.8rem;">{{ order.status }}</span>
+        <span class="badge {{ 'badge-confirmed' if order.payment_status=='Paid' else 'badge-pending' }}" style="font-size:0.85rem;padding:0.3rem 0.8rem;margin-left:0.4rem;">
+          💰 {{ order.payment_status }}
+        </span>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem;">{{ order.payment_method }} · {{ order.created_at.strftime('%d %b %Y %H:%M') }}</div>
+      </div>
+      {% if order.payment_status != 'Paid' %}
+      <a href="/admin/orders/mark-paid/{{ order.id }}" class="btn btn-green" style="display:block;text-align:center;margin-bottom:1rem;" onclick="return confirm('Confirm you have received this payment?')">✅ Mark Payment as Received</a>
+      {% endif %}
+      <form action="/admin/orders/update/{{ order.id }}" method="post">
+        <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">Update Status:</label>
+        <select name="status" style="width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;margin-bottom:0.8rem;">
+          {% for status in ['Pending','Confirmed','Processing','Dispatched','Delivered','Cancelled'] %}
+          <option value="{{ status }}" {{ 'selected' if order.status==status }}>{{ status }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-green" style="width:100%;border:none;cursor:pointer;">Update Status</button>
+      </form>
+    </div>
+    <div class="card" style="font-size:0.85rem;">
+      <div><strong>WhatsApp Customer:</strong></div>
+      <a href="https://wa.me/91{{ order.customer_phone.replace('+91','').replace(' ','').replace('-','') }}?text=Hello%20{{ order.customer_name }}%2C%20your%20SasyaAmrit%20order%20%23{{ order.id }}%20is%20confirmed!" class="btn btn-green" style="display:block;text-align:center;margin-top:0.6rem;" target="_blank">📱 Message on WhatsApp</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

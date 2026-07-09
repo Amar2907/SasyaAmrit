@@ -1,0 +1,33 @@
+{% extends 'admin/base.html' %}
+{% block title %}Messages — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Contact Messages</h1>
+</div>
+<div class="card">
+  {% if messages %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Status</th><th>Name</th><th>Contact</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for m in messages %}
+      <tr style="{{ 'opacity:0.6;' if m.read }}">
+        <td><span class="badge {{ 'badge-delivered' if m.read else 'badge-pending' }}">{{ 'Read' if m.read else 'New' }}</span></td>
+        <td><strong>{{ m.name }}</strong></td>
+        <td>{{ m.contact_info }}</td>
+        <td style="max-width:280px;">{{ m.message }}</td>
+        <td style="font-size:0.78rem;color:var(--muted);">{{ m.created_at.strftime('%d %b %Y %H:%M') }}</td>
+        <td style="display:flex;gap:0.4rem;">
+          {% if not m.read %}<a href="/admin/messages/read/{{ m.id }}" class="btn btn-green btn-sm">Mark Read</a>{% endif %}
+          <a href="/admin/messages/delete/{{ m.id }}" class="btn btn-red btn-sm" onclick="return confirm('Delete this message?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p style="text-align:center;color:var(--muted);padding:3rem;">No messages yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

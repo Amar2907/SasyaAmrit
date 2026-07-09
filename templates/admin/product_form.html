@@ -1,0 +1,62 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Edit' if product else 'Add' }} Product — Admin{% endblock %}
+{% block extra_head %}
+<style>
+.product-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media (max-width:520px) { .product-form-grid { grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ 'Edit' if product else 'Add New' }} Product</h1>
+  <a href="/admin/products" class="btn" style="background:#f0ead8;color:var(--earth);">← Back</a>
+</div>
+<div class="card" style="max-width:680px;">
+  <form method="post">
+    <div class="product-form-grid">
+      <div style="grid-column:1/-1;">
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Product Name *</label>
+        <input type="text" name="name" required value="{{ product.name if product else '' }}" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Category *</label>
+        <select name="category" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+          {% for cat in ['Dairy','Superfoods','Spices','Honey','Herbal Teas','Beverages','Fresh Fruits','Seasonal Boxes','Garden'] %}
+          <option value="{{ cat }}" {{ 'selected' if product and product.category==cat }}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Price (₹) *</label>
+        <input type="number" name="price" required step="0.01" value="{{ product.price if product else '' }}" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Unit *</label>
+        <input type="text" name="unit" required value="{{ product.unit if product else '' }}" placeholder="e.g. 1 Litre, 500g, 250g" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Stock Quantity *</label>
+        <input type="number" name="stock" required value="{{ product.stock if product else 100 }}" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Icon Emoji</label>
+        <input type="text" name="image_emoji" value="{{ product.image_emoji if product else '🌿' }}" placeholder="🌿" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:1.2rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Badge (optional)</label>
+        <input type="text" name="badge" value="{{ product.badge if product else '' }}" placeholder="Bestseller, New, Limited…" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+      </div>
+      <div style="grid-column:1/-1;">
+        <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Description *</label>
+        <textarea name="description" required rows="4" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ product.description if product else '' }}</textarea>
+      </div>
+      <div>
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+          <input type="checkbox" name="active" {{ 'checked' if not product or product.active }}> <span style="font-size:0.88rem;font-weight:500;">Active (visible in store)</span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-green" style="margin-top:1.5rem;font-size:0.95rem;padding:0.7rem 1.8rem;">{{ 'Update Product' if product else 'Add Product' }}</button>
+  </form>
+</div>
+{% endblock %}

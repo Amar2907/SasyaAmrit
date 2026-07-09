@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Complete Payment — SasyaAmrit{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:5rem auto;padding:2rem;text-align:center;">
+  <div style="font-size:4rem;margin-bottom:1rem;">💳</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--earth);margin-bottom:0.8rem;">Completing Your Payment</h1>
+  <p style="color:var(--muted);margin-bottom:2rem;">Order #{{ order.id }} · ₹{{ "%.0f"|format(order.total_amount) }}</p>
+  <div id="status-msg" style="color:var(--muted);font-size:0.9rem;">Opening secure payment window…</div>
+  <button id="retry-btn" onclick="openCheckout()" class="btn btn-amber" style="margin-top:1.5rem;display:none;">Retry Payment →</button>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+function openCheckout() {
+  document.getElementById('retry-btn').style.display = 'none';
+  document.getElementById('status-msg').innerText = 'Opening secure payment window…';
+
+  var options = {
+    "key": {{ razorpay_key_id | tojson }},
+    "amount": {{ (order.total_amount * 100) | int | tojson }},
+    "currency": "INR",
+    "name": "SasyaAmrit",
+    "description": {{ ('Order #' ~ order.id) | tojson }},
+    "order_id": {{ order.razorpay_order_id | tojson }},
+    "prefill": {
+      "name": {{ order.customer_name | tojson }},
+      "email": {{ order.customer_email | tojson }},
+      "contact": {{ order.customer_phone | tojson }}
+    },
+    "theme": { "color": "#3D5A2A" },
+    "handler": function (response) {
+      document.getElementById('status-msg').innerText = 'Verifying payment…';
+      fetch("{{ url_for('razorpay_verify') }}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_signature: response.razorpay_signature
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          window.location.href = data.redirect;
+        } else {
+          document.getElementById('status-msg').innerText = 'Payment verification failed. Please contact us or try again.';
+          document.getElementById('retry-btn').style.display = 'inline-block';
+        }
+      })
+      .catch(() => {
+        document.getElementById('status-msg').innerText = 'Something went wrong verifying your payment. Please contact us.';
+        document.getElementById('retry-btn').style.display = 'inline-block';
+      });
+    },
+    "modal": {
+      "ondismiss": function() {
+        document.getElementById('status-msg').innerText = 'Payment window closed.';
+        document.getElementById('retry-btn').style.display = 'inline-block';
+      }
+    }
+  };
+  var rzp = new Razorpay(options);
+  rzp.on('payment.failed', function (response) {
+    document.getElementById('status-msg').innerText = 'Payment failed: ' + response.error.description;
+    document.getElementById('retry-btn').style.display = 'inline-block';
+  });
+  rzp.open();
+}
+window.onload = openCheckout;
+</script>
+{% endblock %}

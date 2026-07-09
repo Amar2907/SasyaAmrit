@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — SasyaAmrit{% endblock %}
+{% block extra_head %}
+<style>
+.product-detail { max-width:1100px; margin:0 auto; padding:3rem 2rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+.product-visual { background:linear-gradient(135deg,var(--off),var(--warm)); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:9rem; min-height:380px; }
+.product-info h1 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:0.4rem; }
+.product-cat { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); font-weight:600; margin-bottom:0.5rem; }
+.product-price { font-size:2.2rem; font-weight:700; color:var(--earth); margin:1rem 0 0.3rem; }
+.product-unit { color:var(--muted); font-size:0.9rem; margin-bottom:1.2rem; }
+.product-desc { color:var(--muted); line-height:1.8; font-size:0.95rem; margin-bottom:1.5rem; }
+.qty-row { display:flex; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+.qty-input { padding:0.55rem 0.8rem; border:1.5px solid var(--border); border-radius:6px; width:80px; font-size:1rem; text-align:center; }
+.pills { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.pill { background:var(--off); color:var(--bark); padding:0.3rem 0.8rem; border-radius:20px; font-size:0.78rem; border:1px solid var(--border); }
+.related { max-width:1100px; margin:0 auto; padding:0 2rem 4rem; }
+.related h2 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:1.5rem; }
+.related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+@media(max-width:768px) { .product-detail { grid-template-columns:1fr; gap:2rem; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="product-detail">
+  <div class="product-visual">{{ product.image_emoji }}</div>
+  <div class="product-info">
+    <div class="product-cat">{{ product.category }}</div>
+    <h1>{{ product.name }}</h1>
+    <div class="pills">
+      <span class="pill">🌿 100% Organic</span>
+      <span class="pill">📦 {{ product.unit }}</span>
+      {% if product.badge %}<span class="pill" style="background:var(--amber);color:#fff;border-color:var(--amber);">{{ product.badge }}</span>{% endif %}
+      {% if product.stock > 0 %}<span class="pill" style="background:#d4edda;color:#155724;border-color:#c3e6cb;">✅ In Stock</span>{% else %}<span class="pill" style="background:#f8d7da;color:#721c24;">Out of Stock</span>{% endif %}
+    </div>
+    <div class="product-price">₹{{ "%.0f"|format(product.price) }}</div>
+    <div class="product-unit">per {{ product.unit }} &nbsp;·&nbsp; Farm-fresh from Yamuna Nagar</div>
+    <p class="product-desc">{{ product.description }}</p>
+    <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="post">
+      <div class="qty-row">
+        <label style="font-size:0.88rem;font-weight:500;">Quantity:</label>
+        <input type="number" name="qty" value="1" min="1" max="{{ product.stock }}" class="qty-input">
+      </div>
+      <button type="submit" class="btn btn-amber" style="width:100%;justify-content:center;font-size:1rem;padding:0.8rem;">🛒 Add to Cart</button>
+    </form>
+    <a href="{{ url_for('shop') }}" style="display:block;text-align:center;margin-top:1rem;color:var(--muted);font-size:0.85rem;text-decoration:none;">← Back to Shop</a>
+  </div>
+</div>
+{% if related %}
+<div class="related">
+  <h2>You might also like</h2>
+  <div class="related-grid">
+    {% for p in related %}
+    <a href="{{ url_for('product_detail', pid=p.id) }}" style="text-decoration:none;color:inherit;">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:1rem;transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow=''">
+        <span style="font-size:2.5rem;">{{ p.image_emoji }}</span>
+        <div><div style="font-size:0.8rem;color:var(--sage);">{{ p.category }}</div><div style="font-weight:500;font-size:0.9rem;">{{ p.name }}</div><div style="color:var(--earth);font-weight:700;">₹{{ "%.0f"|format(p.price) }}</div></div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Cart — SasyaAmrit{% endblock %}
+{% block extra_head %}
+<style>
+.cart-page { max-width:960px; margin:0 auto; padding:3rem 2rem; }
+.cart-page h1 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:2rem; }
+.cart-layout { display:grid; grid-template-columns:1fr 320px; gap:2rem; }
+.cart-items { background:#fff; border-radius:12px; border:1px solid var(--border); overflow:hidden; }
+.cart-item { display:grid; grid-template-columns:60px 1fr auto; gap:1rem; align-items:center; padding:1.2rem; border-bottom:1px solid var(--border); }
+.cart-item > div { min-width:0; }
+.cart-item:last-child { border-bottom:none; }
+.item-emoji { font-size:2.5rem; text-align:center; }
+.item-name { font-weight:500; font-size:0.95rem; }
+.item-unit { font-size:0.78rem; color:var(--muted); }
+.item-price { font-size:0.85rem; color:var(--muted); margin-top:0.2rem; }
+.qty-form { display:flex; align-items:center; gap:0.4rem; }
+.qty-form input { width:55px; padding:0.3rem; border:1.5px solid var(--border); border-radius:5px; text-align:center; }
+.qty-form button { background:var(--moss); color:#fff; border:none; padding:0.3rem 0.6rem; border-radius:5px; cursor:pointer; font-size:0.8rem; }
+.remove-link { font-size:0.75rem; color:#dc3545; text-decoration:none; margin-top:0.3rem; display:block; }
+.subtotal { font-weight:700; color:var(--earth); white-space:nowrap; }
+.order-summary { background:#fff; border-radius:12px; border:1px solid var(--border); padding:1.5rem; align-self:start; position:sticky; top:80px; }
+.order-summary h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:1rem; }
+.summary-row { display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:0.6rem; }
+.summary-total { border-top:2px solid var(--border); padding-top:0.8rem; margin-top:0.8rem; font-weight:700; font-size:1.1rem; }
+.empty-cart { text-align:center; padding:4rem 2rem; }
+@media(max-width:768px) { .cart-layout { grid-template-columns:1fr; } }
+@media(max-width:480px) {
+  .cart-item { grid-template-columns:48px 1fr; row-gap:0.6rem; }
+  .cart-item > div:last-child { grid-column:1 / -1; text-align:left !important; }
+  .cart-item > div:last-child .qty-form { justify-content:flex-start !important; }
+  .item-emoji { font-size:2rem; }
+  .item-name { font-size:0.9rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="cart-page">
+  <h1>🛒 Your Cart</h1>
+  {% if items %}
+  <div class="cart-layout">
+    <div>
+      <div class="cart-items">
+        {% for item in items %}
+        <div class="cart-item">
+          <div class="item-emoji">{{ item.product.image_emoji }}</div>
+          <div>
+            <div class="item-name">{{ item.product.name }}</div>
+            <div class="item-unit">{{ item.product.unit }}</div>
+            <div class="item-price">₹{{ "%.0f"|format(item.product.price) }} each</div>
+            <a href="{{ url_for('remove_from_cart', pid=item.product.id) }}" class="remove-link">✕ Remove</a>
+          </div>
+          <div style="text-align:right;">
+            <form action="{{ url_for('update_cart') }}" method="post" class="qty-form" style="justify-content:flex-end;">
+              <input type="hidden" name="pid" value="{{ item.product.id }}">
+              <input type="number" name="qty" value="{{ item.qty }}" min="1" max="99">
+              <button type="submit">Update</button>
+            </form>
+            <div class="subtotal" style="margin-top:0.5rem;">₹{{ "%.0f"|format(item.subtotal) }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:1rem;"><a href="{{ url_for('shop') }}" class="btn btn-outline">← Continue Shopping</a></div>
+    </div>
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      {% for item in items %}
+      <div class="summary-row"><span>{{ item.product.name }} ×{{ item.qty }}</span><span>₹{{ "%.0f"|format(item.subtotal) }}</span></div>
+      {% endfor %}
+      <div class="summary-row summary-total"><span>Total</span><span>₹{{ "%.0f"|format(total) }}</span></div>
+      <div style="margin-top:0.5rem;font-size:0.78rem;color:var(--muted);">🚚 Delivery charges calculated at checkout</div>
+      <a href="{{ url_for('checkout') }}" class="btn btn-amber" style="display:block;text-align:center;margin-top:1.2rem;width:100%;">Proceed to Checkout →</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-cart">
+    <p style="font-size:4rem;">🛒</p>
+    <p style="font-size:1.2rem;margin:1rem 0 0.5rem;">Your cart is empty</p>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Discover our farm-fresh wellness products</p>
+    <a href="{{ url_for('shop') }}" class="btn btn-primary">Shop Now →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

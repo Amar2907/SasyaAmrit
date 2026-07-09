@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed — SasyaAmrit{% endblock %}
+{% block content %}
+<div style="max-width:640px;margin:5rem auto;padding:2rem;text-align:center;">
+  <div style="font-size:5rem;margin-bottom:1rem;">🎉</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--earth);margin-bottom:0.5rem;">Order Confirmed!</h1>
+  <p style="color:var(--muted);font-size:1rem;margin-bottom:2rem;">Thank you, <strong>{{ order.customer_name }}</strong>! Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+  <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:1.5rem;text-align:left;margin-bottom:2rem;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;font-size:0.88rem;">
+      <div><span style="color:var(--muted);">Order #</span><br><strong>{{ order.id }}</strong></div>
+      <div><span style="color:var(--muted);">Total</span><br><strong>₹{{ "%.0f"|format(order.total_amount) }}</strong></div>
+      <div><span style="color:var(--muted);">Payment Method</span><br><strong>{{ order.payment_method }}</strong></div>
+      <div><span style="color:var(--muted);">Payment Status</span><br>
+        <strong style="color:{{ '#155724' if order.payment_status=='Paid' else 'var(--amber)' }};">
+          {{ '✅ Paid' if order.payment_status=='Paid' else '⏳ ' + order.payment_status }}
+        </strong>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:0.85rem;"><span style="color:var(--muted);">Delivery to:</span> {{ order.address }}, {{ order.pincode }}</div>
+  </div>
+
+  {% if order.payment_method == 'UPI' and order.payment_status != 'Paid' %}
+  <div style="background:#fff;border:2px solid var(--moss);border-radius:12px;padding:1.8rem;margin-bottom:2rem;">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--earth);margin-bottom:1rem;">📱 Scan to Pay via UPI</h3>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={{ upi_link | urlencode }}"
+         alt="UPI QR Code" style="border-radius:8px;border:1px solid var(--border);margin-bottom:1rem;">
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Scan this code with any UPI app (GPay, PhonePe, Paytm) to pay <strong>₹{{ "%.0f"|format(order.total_amount) }}</strong></p>
+    <a href="{{ upi_link }}" class="btn btn-amber" style="display:inline-block;">Or Tap to Pay on Mobile →</a>
+    <p style="font-size:0.75rem;color:var(--muted);margin-top:1rem;">Already paid? We'll confirm receipt and update your order status shortly.</p>
+  </div>
+  {% endif %}
+
+  <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;">We'll contact you on <strong>{{ order.customer_phone }}</strong> to confirm your delivery. Fresh from farm to your doorstep! 🌿</p>
+  <a href="{{ url_for('shop') }}" class="btn btn-primary">← Continue Shopping</a>
+</div>
+{% endblock %}

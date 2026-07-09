@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% block title %}SasyaAmrit — Wellness Farm Produce, Yamuna Nagar{% endblock %}
+{% block extra_head %}
+<style>
+.hero {
+  background: linear-gradient(135deg, #1a0f05 0%, #2c1a0e 45%, #3d5a2a 100%);
+  min-height: 90vh; display:flex; align-items:center; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M40 0C18 0 0 18 0 40s18 40 40 40 40-18 40-40S62 0 40 0zm0 70C23 70 10 57 10 40S23 10 40 10s30 13 30 30-13 30-30 30z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner { max-width:1140px; margin:0 auto; padding:5rem 2rem; display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:center; position:relative; z-index:1; }
+.hero-text h1 { font-family:'Playfair Display',serif; font-size:3.6rem; line-height:1.12; color:#fff; margin-bottom:1.2rem; }
+.hero-text h1 em { color:var(--gold); font-style:italic; display:block; }
+.hero-text p { color:#c8b89a; font-size:1.05rem; line-height:1.85; margin-bottom:2rem; max-width:500px; }
+.hero-badges { display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:2rem; }
+.badge { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#e8d5b8; padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:500; letter-spacing:0.04em; }
+.hero-cta { display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* ── SIGNATURE: THE LIVING CANOPY ── */
+.canopy {
+  position:relative; border-radius:20px; overflow:hidden;
+  background:linear-gradient(180deg, #4a6b32 0%, #3d5a2a 22%, #2f4520 42%, #7a5c3a 68%, #5c4128 100%);
+  border:1px solid rgba(255,255,255,0.12); box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  padding:1.6rem 1.4rem; min-height:460px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.canopy-label {
+  text-align:center; color:rgba(255,255,255,0.55); font-size:0.65rem; text-transform:uppercase;
+  letter-spacing:0.16em; margin-bottom:0.6rem;
+}
+.canopy-layer {
+  display:flex; align-items:center; gap:0.9rem; padding:0.55rem 0.7rem; border-radius:10px;
+  background:rgba(255,255,255,0.06); backdrop-filter:blur(2px);
+  opacity:0; transform:translateY(16px) scale(0.97);
+  animation:layerRise 0.7s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.canopy-layer:nth-child(1) { animation-delay:0.15s; }
+.canopy-layer:nth-child(2) { animation-delay:0.35s; }
+.canopy-layer:nth-child(3) { animation-delay:0.55s; }
+.canopy-layer:nth-child(4) { animation-delay:0.75s; }
+.canopy-layer:nth-child(5) { animation-delay:0.95s; }
+@keyframes layerRise { to { opacity:1; transform:translateY(0) scale(1); } }
+.canopy-icon { font-size:1.7rem; display:inline-block; }
+.canopy-text strong { display:block; color:#fff; font-size:0.86rem; font-weight:600; }
+.canopy-text span { display:block; color:rgba(255,255,255,0.6); font-size:0.72rem; margin-top:0.1rem; }
+.canopy-divider { height:1px; background:rgba(255,255,255,0.1); margin:0.15rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .canopy-icon.sway { display:inline-block; animation:sway 5s ease-in-out infinite; transform-origin:bottom center; }
+}
+
+.trust-bar { background:var(--amber); padding:1rem 2rem; display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; }
+.trust-bar span { color:#fff; font-size:0.84rem; font-weight:500; }
+
+/* Story section */
+.story-section { max-width:1140px; margin:0 auto; padding:5rem 2rem; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.story-text h2 { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--earth); margin-bottom:1.2rem; line-height:1.3; }
+.story-text p { color:var(--muted); font-size:0.95rem; line-height:1.9; margin-bottom:1rem; }
+.story-visual { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.story-card { background:var(--off); border-radius:12px; padding:1.2rem; text-align:center; border:1px solid var(--border); }
+.story-card .icon { font-size:2rem; margin-bottom:0.5rem; }
+.story-card h4 { font-size:0.88rem; color:var(--earth); font-weight:600; margin-bottom:0.3rem; }
+.story-card p { font-size:0.78rem; color:var(--muted); }
+
+/* Products */
+.section { max-width:1140px; margin:0 auto; padding:4rem 2rem; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
+.product-card { background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--border); transition:box-shadow 0.2s,transform 0.2s; }
+.product-card:hover { box-shadow:0 10px 28px rgba(44,26,14,0.13); transform:translateY(-4px); }
+.card-emoji { background:linear-gradient(135deg,var(--off),var(--warm)); height:155px; display:flex; align-items:center; justify-content:center; font-size:5rem; position:relative; overflow:hidden; }
+.card-emoji span:first-child, .card-emoji { transition:transform 0.35s cubic-bezier(.2,.8,.3,1); }
+.product-card:hover .card-emoji { transform:scale(1.04); }
+.card-badge { position:absolute; top:0.7rem; right:0.7rem; background:var(--amber); color:#fff; font-size:0.68rem; font-weight:700; letter-spacing:0.05em; padding:0.22rem 0.65rem; border-radius:14px; text-transform:uppercase; }
+.card-body { padding:1.2rem; }
+.card-category { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--sage); font-weight:700; margin-bottom:0.3rem; }
+.card-name { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:0.4rem; color:var(--earth); }
+.card-desc { font-size:0.81rem; color:var(--muted); line-height:1.65; margin-bottom:1rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; }
+.card-price { font-size:1.2rem; font-weight:700; color:var(--earth); }
+.card-unit { font-size:0.73rem; color:var(--muted); }
+
+/* Seasonal boxes highlight */
+.boxes-section { background:linear-gradient(135deg,var(--moss),#2d4a1e); padding:5rem 2rem; }
+.boxes-inner { max-width:1140px; margin:0 auto; }
+.boxes-inner .section-title { color:var(--gold); }
+.boxes-inner .section-sub { color:#b8d898; }
+.boxes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin-top:2.5rem; }
+.box-card { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:1.8rem; transition:background 0.3s,transform 0.3s; }
+.box-card:hover { background:rgba(255,255,255,0.14); transform:translateY(-4px); }
+.box-card .emoji { font-size:3rem; margin-bottom:1rem; display:inline-block; transition:transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+.box-card:hover .emoji { transform:scale(1.15) rotate(-4deg); }
+.box-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:#fff; margin-bottom:0.5rem; }
+.box-card p { font-size:0.84rem; color:#b8d898; line-height:1.7; margin-bottom:1.2rem; }
+.box-price { color:var(--gold); font-size:1.3rem; font-weight:700; margin-bottom:1rem; }
+
+/* Why section */
+.why-section { background:var(--earth); padding:5rem 2rem; }
+.why-inner { max-width:1140px; margin:0 auto; }
+.why-inner .section-title { color:var(--gold); }
+.why-inner .section-sub { color:#b8a48a; }
+.why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:2rem; margin-top:2.5rem; }
+.why-card { text-align:center; }
+.why-card .icon { font-size:2.8rem; margin-bottom:0.8rem; display:inline-block; transition:transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+.why-card:hover .icon { transform:scale(1.15) rotate(-4deg); }
+.why-card h4 { color:#fff; font-size:0.95rem; margin-bottom:0.4rem; }
+.why-card p { color:#b8a48a; font-size:0.82rem; line-height:1.65; }
+
+/* Stats */
+.stats { background:var(--sage); padding:2.5rem 2rem; }
+.stats-inner { max-width:1140px; margin:0 auto; display:flex; justify-content:space-around; flex-wrap:wrap; gap:2rem; }
+.stat { text-align:center; }
+.stat .num { font-family:'Playfair Display',serif; font-size:2.5rem; color:#fff; font-weight:700; }
+.stat p { color:#e8f5d8; font-size:0.84rem; margin-top:0.2rem; }
+
+@media(max-width:768px) {
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-text h1 { font-size:2.3rem; }
+  .story-section { grid-template-columns:1fr; gap:2rem; }
+  .trust-bar { gap:1rem; }
+}
+@media(max-width:420px) {
+  .boxes-section, .why-section, .section { padding-left:1.1rem; padding-right:1.1rem; }
+  .boxes-grid { grid-template-columns:1fr; }
+  .hero-text h1 { font-size:1.9rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badges">
+        {% for badge in hero_badges %}<span class="badge">{{ badge }}</span>{% endfor %}
+      </div>
+      <h1>{{ site_settings.home_hero_title_line1 }} <em>{{ site_settings.home_hero_title_line2 }}</em></h1>
+      <p>{{ site_settings.home_hero_description }}</p>
+      <div class="hero-cta">
+        <a href="{{ url_for('shop') }}" class="btn btn-amber">Shop the Harvest →</a>
+        <a href="{{ url_for('about') }}" class="btn" style="border-color:rgba(255,255,255,0.4);color:#fff;">Our Story</a>
+      </div>
+    </div>
+    <div class="canopy">
+      <div class="canopy-label">The Farm's Living Layers</div>
+      <div class="canopy-layer"><span class="canopy-icon sway">🌳</span><div class="canopy-text"><strong>Amla Canopy</strong><span>Mature trees, dappled shade above</span></div></div>
+      <div class="canopy-divider"></div>
+      <div class="canopy-layer"><span class="canopy-icon sway">🌿</span><div class="canopy-text"><strong>Moringa Corners</strong><span>Nitrogen-fixing sentinels</span></div></div>
+      <div class="canopy-divider"></div>
+      <div class="canopy-layer"><span class="canopy-icon sway">🍋</span><div class="canopy-text"><strong>Lemon Groves</strong><span>Fragrant inner pathways</span></div></div>
+      <div class="canopy-divider"></div>
+      <div class="canopy-layer"><span class="canopy-icon">🌱</span><div class="canopy-text"><strong>Herb Understorey</strong><span>Tulsi · Lemongrass · Ashwagandha</span></div></div>
+      <div class="canopy-divider"></div>
+      <div class="canopy-layer"><span class="canopy-icon">🟡</span><div class="canopy-text"><strong>Turmeric Roots</strong><span>Raised beds, below the shade</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  {% for item in trust_bar %}<span>{{ item }}</span>{% endfor %}
+</div>
+
+<!-- OUR STORY SNIPPET -->
+<section class="story-section reveal">
+  <div class="story-text">
+    <h2>{{ site_settings.home_story_heading }}</h2>
+    <p>{{ site_settings.home_story_para1 }}</p>
+    <p>{{ site_settings.home_story_para2 }}</p>
+    <p>{{ site_settings.home_story_para3 }}</p>
+    <a href="{{ url_for('about') }}" class="btn btn-outline" style="margin-top:1rem;">Read the Full Story →</a>
+  </div>
+  <div class="story-visual reveal-stagger">
+    <div class="story-card"><div class="icon">🌳</div><h4>Amla Canopy</h4><p>Mature trees providing shade, fruit & biodiversity</p></div>
+    <div class="story-card"><div class="icon">🍋</div><h4>Lemon Groves</h4><p>Spray-free, fragrant, high-juice varieties</p></div>
+    <div class="story-card"><div class="icon">🐄</div><h4>Indigenous Cows</h4><p>Gir & Sahiwal — A2 milk, closed-loop manure</p></div>
+    <div class="story-card"><div class="icon">🐝</div><h4>Living Beehives</h4><p>Pollinating every flower, producing raw honey</p></div>
+    <div class="story-card"><div class="icon">🌿</div><h4>Herb Beds</h4><p>Tulsi, lemongrass, ashwagandha in strip beds</p></div>
+    <div class="story-card"><div class="icon">♻️</div><h4>Closed Loop</h4><p>Zero waste — everything feeds everything else</p></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section reveal">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h2 class="section-title">{{ site_settings.home_products_heading }}</h2>
+      <p class="section-sub">{{ site_settings.home_products_subheading }}</p>
+    </div>
+    <a href="{{ url_for('shop') }}" class="btn btn-outline">View All →</a>
+  </div>
+  <div class="product-grid reveal-stagger">
+    {% for p in featured %}
+    <div class="product-card">
+      <div class="card-emoji">
+        {{ p.image_emoji }}
+        {% if p.badge %}<span class="card-badge">{{ p.badge }}</span>{% endif %}
+      </div>
+      <div class="card-body">
+        <div class="card-category">{{ p.category }}</div>
+        <div class="card-name">{{ p.name }}</div>
+        <div class="card-desc">{{ p.description }}</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">₹{{ "%.0f"|format(p.price) }}</div>
+            <div class="card-unit">per {{ p.unit }}</div>
+          </div>
+          <form action="{{ url_for('add_to_cart', pid=p.id) }}" method="post">
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.82rem;">+ Cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- SEASONAL BOXES -->
+<section class="boxes-section reveal">
+  <div class="boxes-inner">
+    <h2 class="section-title">{{ site_settings.home_boxes_heading }}</h2>
+    <p class="section-sub">{{ site_settings.home_boxes_subheading }}</p>
+    <div class="boxes-grid reveal-stagger">
+      <div class="box-card">
+        <div class="emoji">📦</div>
+        <h3>Winter Wellness Box</h3>
+        <p>Fresh Amla · Turmeric · Raw Honey · Tulsi Tea · Moringa Powder — the season's most powerful immunity combination, handpacked weekly.</p>
+        <div class="box-price">₹1,299 <span style="font-size:0.8rem;color:#b8d898;font-weight:400;">/ box</span></div>
+        <a href="{{ url_for('shop', category='Seasonal Boxes') }}" class="btn btn-amber" style="font-size:0.85rem;padding:0.55rem 1.2rem;">Order Box →</a>
+      </div>
+      <div class="box-card">
+        <div class="emoji">🌞</div>
+        <h3>Summer Fruit & Herb Box</h3>
+        <p>Farm Lemons · Lemongrass Tea · Tulsi Honey · Ashwagandha · A2 Ghee — everything to keep your family cool and nourished through summer.</p>
+        <div class="box-price">₹1,499 <span style="font-size:0.8rem;color:#b8d898;font-weight:400;">/ box</span></div>
+        <a href="{{ url_for('shop', category='Seasonal Boxes') }}" class="btn btn-amber" style="font-size:0.85rem;padding:0.55rem 1.2rem;">Order Box →</a>
+      </div>
+      <div class="box-card">
+        <div class="emoji">🏡</div>
+        <h3>Family Staples Box</h3>
+        <p>A2 Ghee · Fresh Milk · Turmeric · Honey · Seasonal Fruit — a monthly farm-to-family relationship. Fresh, honest, and consistent, every single time.</p>
+        <div class="box-price">₹1,899 <span style="font-size:0.8rem;color:#b8d898;font-weight:400;">/ box</span></div>
+        <a href="{{ url_for('shop', category='Seasonal Boxes') }}" class="btn btn-amber" style="font-size:0.85rem;padding:0.55rem 1.2rem;">Order Box →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="num">100%</div><p>Chemical-Free Always</p></div>
+    <div class="stat"><div class="num">A2</div><p>Indigenous Cow Breeds</p></div>
+    <div class="stat"><div class="num">15+</div><p>Wellness Products</p></div>
+    <div class="stat"><div class="num">4+</div><p>Crop Canopy Layers</p></div>
+    <div class="stat"><div class="num">365</div><p>Days of Fresh Harvest</p></div>
+  </div>
+</div>
+
+<!-- WHY SASYAAMRIT -->
+<section class="why-section reveal">
+  <div class="why-inner">
+    <h2 class="section-title">{{ site_settings.home_why_heading }}</h2>
+    <p class="section-sub">{{ site_settings.home_why_subheading }}</p>
+    <div class="why-grid reveal-stagger">
+      <div class="why-card"><div class="icon">🌳</div><h4>Multi-Layer Agroforestry</h4><p>Amla canopy, lemon groves, moringa, herbs and root crops — nature's layers working in harmony.</p></div>
+      <div class="why-card"><div class="icon">🐝</div><h4>Bee-Pollinated Harvests</h4><p>Our beehives forage on lemon blossom, amla flowers and tulsi — making every jar of honey a seasonal story.</p></div>
+      <div class="why-card"><div class="icon">🚫</div><h4>Zero Synthetics, Ever</h4><p>No chemical fertilisers. No pesticides. No shortcuts. Verified by our practices and by you — visitors welcome.</p></div>
+      <div class="why-card"><div class="icon">📦</div><h4>Seasonal Boxes</h4><p>We pack what's freshest that week. No cold-storage, no year-round uniformity — real food has seasons.</p></div>
+      <div class="why-card"><div class="icon">♻️</div><h4>Nothing Wasted</h4><p>Cow manure feeds the soil. Chickens scratch the pests. Bees pollinate the fruit. A true closed-loop system.</p></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <a href="/admin/products/add" class="btn btn-green">+ Add Product</a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:2rem;">
+  <div class="card" style="text-align:center;border-left:4px solid var(--moss);">
+    <div style="font-size:2rem;font-weight:700;color:var(--moss);">{{ total_orders }}</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">Total Orders</div>
+  </div>
+  <div class="card" style="text-align:center;border-left:4px solid var(--amber);">
+    <div style="font-size:2rem;font-weight:700;color:var(--amber);">{{ pending }}</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">Pending Orders</div>
+  </div>
+  <div class="card" style="text-align:center;border-left:4px solid var(--gold);">
+    <div style="font-size:2rem;font-weight:700;color:var(--earth);">₹{{ "%.0f"|format(revenue) }}</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">Total Revenue</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:1.1rem;margin-bottom:1rem;">Recent Orders</h2>
+  {% if recent_orders %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.customer_name }}</td>
+        <td>{{ order.customer_phone }}</td>
+        <td><strong>₹{{ "%.0f"|format(order.total_amount) }}</strong></td>
+        <td>{{ order.payment_method }} <span class="badge {{ 'badge-confirmed' if order.payment_status=='Paid' else 'badge-pending' }}" style="font-size:0.65rem;">{{ order.payment_status }}</span></td>
+        <td><span class="badge badge-{{ order.status.lower() }}">{{ order.status }}</span></td>
+        <td style="font-size:0.78rem;color:var(--muted);">{{ order.created_at.strftime('%d %b %Y') }}</td>
+        <td><a href="/admin/orders/{{ order.id }}" class="btn btn-amber btn-sm">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:2rem;">No orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

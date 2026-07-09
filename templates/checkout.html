@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — SasyaAmrit{% endblock %}
+{% block extra_head %}
+<style>
+.checkout-page { max-width:960px; margin:0 auto; padding:3rem 2rem; }
+.checkout-page h1 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:2rem; }
+.checkout-layout { display:grid; grid-template-columns:1fr 320px; gap:2rem; }
+.checkout-form { background:#fff; border-radius:12px; border:1px solid var(--border); padding:2rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:0.85rem; font-weight:500; margin-bottom:0.4rem; color:var(--earth); }
+.form-group input, .form-group textarea, .form-group select {
+  width:100%; padding:0.65rem 0.9rem; border:1.5px solid var(--border);
+  border-radius:6px; font-family:inherit; font-size:16px; background:var(--cream);
+  transition:border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--moss); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.payment-options { display:flex; gap:0.8rem; flex-wrap:wrap; }
+.payment-option { flex:1; min-width:120px; }
+.payment-option input { display:none; }
+.payment-option label {
+  display:block; padding:0.7rem; border:2px solid var(--border); border-radius:8px;
+  text-align:center; cursor:pointer; font-size:0.85rem; transition:all 0.2s;
+}
+.payment-option input:checked + label { border-color:var(--moss); background:#f0f7ed; color:var(--moss); font-weight:600; }
+.order-review { background:#fff; border-radius:12px; border:1px solid var(--border); padding:1.5rem; align-self:start; position:sticky; top:80px; }
+.order-review h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:1rem; }
+.review-item { display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.5rem; }
+.review-total { border-top:2px solid var(--border); padding-top:0.8rem; margin-top:0.8rem; font-weight:700; display:flex; justify-content:space-between; }
+@media(max-width:768px) { .checkout-layout { grid-template-columns:1fr; } .form-row { grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="checkout-page">
+  <h1>Checkout</h1>
+  <form action="{{ url_for('checkout') }}" method="post">
+  <div class="checkout-layout">
+    <div class="checkout-form">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.2rem;">Delivery Details</h3>
+      <div class="form-group"><label>Full Name *</label><input type="text" name="name" required placeholder="Your full name"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Email *</label><input type="email" name="email" required placeholder="email@example.com"></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" name="phone" required pattern="[+0-9 -]{10,16}" title="Enter a valid phone number, e.g. +91 98765 43210" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="form-group"><label>Delivery Address *</label><textarea name="address" rows="3" required placeholder="House no, Street, Area, City"></textarea></div>
+      <div class="form-group"><label>Pincode *</label><input type="text" name="pincode" required pattern="[0-9]{6}" placeholder="135001"></div>
+      <div class="form-group"><label>Order Notes (optional)</label><textarea name="notes" rows="2" placeholder="Delivery instructions, special requests…"></textarea></div>
+      <h3 style="font-family:'Playfair Display',serif;margin:1.5rem 0 1rem;">Payment Method</h3>
+      <div class="payment-options">
+        <div class="payment-option"><input type="radio" name="payment" id="cod" value="COD" checked><label for="cod">💵 Cash on Delivery</label></div>
+        <div class="payment-option"><input type="radio" name="payment" id="upi" value="UPI"><label for="upi">📱 UPI (Scan &amp; Pay)</label></div>
+        {% if razorpay_enabled %}
+        <div class="payment-option"><input type="radio" name="payment" id="card" value="Card"><label for="card">💳 Card / Netbanking</label></div>
+        {% endif %}
+      </div>
+      {% if not razorpay_enabled %}
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.8rem;">💳 Card payments coming soon — for now please use UPI or Cash on Delivery.</p>
+      {% endif %}
+    </div>
+    <div class="order-review">
+      <h3>Your Order</h3>
+      {% for item in items %}
+      <div class="review-item"><span>{{ item.product.name }} ×{{ item.qty }}</span><span>₹{{ "%.0f"|format(item.subtotal) }}</span></div>
+      {% endfor %}
+      <div class="review-total"><span>Total</span><span>₹{{ "%.0f"|format(total) }}</span></div>
+      <div style="margin-top:0.5rem;font-size:0.78rem;color:var(--muted);">🚚 Free delivery for orders above ₹999 in Yamuna Nagar</div>
+      <button type="submit" class="btn btn-amber" style="width:100%;margin-top:1.2rem;font-size:1rem;padding:0.8rem;border:none;cursor:pointer;">Place Order →</button>
+      <div style="margin-top:0.8rem;font-size:0.75rem;color:var(--muted);text-align:center;">🔒 Your information is safe with us</div>
+    </div>
+  </div>
+  </form>
+</div>
+{% endblock %}

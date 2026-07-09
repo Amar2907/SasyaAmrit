@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Contact — SasyaAmrit{% endblock %}
+{% block extra_head %}
+<style>
+.contact-page { max-width:900px; margin:0 auto; padding:3rem 1.5rem; }
+.contact-page h1 { font-family:'Playfair Display',serif; font-size:2.2rem; margin-bottom:0.5rem; }
+.contact-page > p { color:var(--muted); margin-bottom:2.5rem; }
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+.contact-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.75rem; min-width:0; }
+.contact-card h3 { font-family:'Playfair Display',serif; margin-bottom:1.2rem; font-size:1.15rem; }
+.contact-details { display:flex; flex-direction:column; gap:1rem; font-size:0.9rem; }
+.contact-details div { word-break:break-word; }
+.contact-details a { color:var(--moss); }
+.bulk-note { background:var(--off); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-top:1rem; font-size:0.85rem; color:var(--muted); }
+.bulk-note strong { color:var(--earth); }
+.form-field { margin-bottom:1rem; }
+.form-field label { font-size:0.85rem; font-weight:500; display:block; margin-bottom:0.4rem; }
+.form-field input, .form-field textarea {
+  width:100%; padding:0.6rem 0.9rem; border:1.5px solid var(--border);
+  border-radius:6px; font-family:inherit; font-size:16px; box-sizing:border-box;
+}
+.form-field textarea { resize:vertical; }
+
+@media (max-width:720px) {
+  .contact-layout { grid-template-columns:1fr; }
+  .contact-page { padding:2.5rem 1.25rem; }
+  .contact-page h1 { font-size:1.8rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="contact-page">
+  <h1>Get in Touch</h1>
+  <p>Orders, bulk inquiries, farm visits — we'd love to hear from you.</p>
+  <div class="contact-layout">
+    <div>
+      <div class="contact-card">
+        <h3>Contact Details</h3>
+        <div class="contact-details">
+          <div>📍 <strong>Farm:</strong> {{ site_settings.contact_address }}</div>
+          <div>📞 <strong>Phone:</strong> <a href="tel:{{ site_settings.contact_phone }}">{{ site_settings.contact_phone }}</a></div>
+          <div>✉️ <strong>Email:</strong> <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a></div>
+          <div>🕒 <strong>Hours:</strong> {{ site_settings.contact_hours }}</div>
+          <div>📱 <strong>WhatsApp:</strong> <a href="https://wa.me/{{ site_settings.whatsapp_number }}">Message us</a></div>
+        </div>
+      </div>
+      <div class="bulk-note">
+        <strong>Bulk / B2B Orders?</strong><br>
+        We supply farm-fresh powders and honey to wellness brands, Ayurvedic clinics, and retailers. Contact us for pricing and MOQ details.
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Send a Message</h3>
+      <form action="{{ url_for('contact') }}" method="post">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label>Phone / Email</label>
+          <input type="text" name="contact_info" required placeholder="+91 or email@example.com">
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea name="message" required rows="4" placeholder="Your message…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-amber" style="width:100%;border:none;cursor:pointer;font-size:0.95rem;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

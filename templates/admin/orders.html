@@ -1,0 +1,30 @@
+{% extends 'admin/base.html' %}
+{% block title %}Orders — Admin{% endblock %}
+{% block content %}
+<div class="page-header"><h1>All Orders</h1></div>
+<div class="card">
+  {% if orders %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td>#{{ o.id }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>{{ o.customer_phone }}</td>
+        <td><strong>₹{{ "%.0f"|format(o.total_amount) }}</strong></td>
+        <td>{{ o.payment_method }} <span class="badge {{ 'badge-confirmed' if o.payment_status=='Paid' else 'badge-pending' }}" style="font-size:0.65rem;">{{ o.payment_status }}</span></td>
+        <td><span class="badge badge-{{ o.status.lower() }}">{{ o.status }}</span></td>
+        <td style="font-size:0.78rem;color:var(--muted);">{{ o.created_at.strftime('%d %b %Y %H:%M') }}</td>
+        <td><a href="/admin/orders/{{ o.id }}" class="btn btn-amber btn-sm">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p style="text-align:center;color:var(--muted);padding:3rem;">No orders yet. Share your store link to get started!</p>
+  {% endif %}
+</div>
+{% endblock %}

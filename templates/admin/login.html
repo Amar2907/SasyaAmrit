@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login — SasyaAmrit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --earth:#2c1a0e; --moss:#3d5a2a; --gold:#e8b84b; --cream:#faf6ef; --border:#ddd4c0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--earth); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+.login-box { background:var(--cream); border-radius:16px; padding:2.5rem; width:380px; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+.login-box img { display:block; margin:0 auto 1rem; height:72px; width:72px; border-radius:50%; object-fit:cover; }
+.login-box h1 { font-family:'Playfair Display',serif; color:var(--earth); font-size:1.8rem; margin-bottom:0.3rem; text-align:center; }
+.login-box p { color:#7a6a55; font-size:0.85rem; margin-bottom:2rem; text-align:center; }
+label { display:block; font-size:0.85rem; font-weight:500; margin-bottom:0.4rem; color:var(--earth); }
+input { width:100%; padding:0.65rem 0.9rem; border:1.5px solid var(--border); border-radius:6px; font-family:inherit; font-size:16px; margin-bottom:1.2rem; background:#fff; }
+button { width:100%; background:var(--moss); color:#fff; border:none; padding:0.75rem; border-radius:6px; font-family:inherit; font-size:0.95rem; font-weight:500; cursor:pointer; }
+button:hover { background:#4a6e34; }
+.flash { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; padding:0.6rem 0.9rem; border-radius:6px; font-size:0.85rem; margin-bottom:1rem; }
+a { color:var(--moss); text-decoration:none; font-size:0.82rem; display:block; text-align:center; margin-top:1rem; }
+</style>
+</head>
+<body>
+<div class="login-box">
+  <img src="{{ url_for('serve_logo', size='small') }}" alt="SasyaAmrit logo">
+  <h1>Admin</h1>
+  <p>SasyaAmrit Farm Management</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post">
+    <label>Username</label>
+    <input type="text" name="username" required autofocus placeholder="admin">
+    <label>Password</label>
+    <input type="password" name="password" required placeholder="••••••••">
+    <button type="submit">Login →</button>
+  </form>
+  <a href="/">← Back to Store</a>
+</div>
+</body>
+</html>

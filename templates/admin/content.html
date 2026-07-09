@@ -1,0 +1,127 @@
+{% extends 'admin/base.html' %}
+{% block title %}Website Content — Admin{% endblock %}
+{% block extra_head %}
+<style>
+.content-headings-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.1rem; }
+@media (max-width:520px) { .content-headings-grid { grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Website Content</h1>
+</div>
+
+<div class="card" style="max-width:640px;">
+  <h3 style="font-size:1rem;margin-bottom:0.8rem;">🖼️ Farm Logo</h3>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Upload a new logo to replace the one shown across the site (nav bar, footer, About page, admin panel).</p>
+  <form action="/admin/logo" method="post" enctype="multipart/form-data" style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
+    <input type="file" name="logo" accept=".png,.jpg,.jpeg" required
+      style="flex:1;min-width:0;width:100%;max-width:280px;padding:0.5rem;border:1.5px solid var(--border);border-radius:6px;font-size:0.85rem;box-sizing:border-box;">
+    <button type="submit" class="btn btn-green">Upload New Logo</button>
+  </form>
+</div>
+
+<form method="post">
+<div class="card" style="max-width:640px;">
+  <h3 style="font-size:1rem;margin-bottom:1rem;">🏠 Homepage — Hero Section</h3>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Headline — Line 1</label>
+    <input type="text" name="home_hero_title_line1" value="{{ settings.home_hero_title_line1 }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Headline — Line 2 (highlighted in gold)</label>
+    <input type="text" name="home_hero_title_line2" value="{{ settings.home_hero_title_line2 }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Hero Description</label>
+    <textarea name="home_hero_description" rows="3"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ settings.home_hero_description }}</textarea>
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Badges (comma-separated, emoji optional)</label>
+    <input type="text" name="home_hero_badges" value="{{ settings.home_hero_badges }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+  <div>
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Trust Bar Items (comma-separated)</label>
+    <input type="text" name="home_trust_bar" value="{{ settings.home_trust_bar }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+</div>
+
+<div class="card" style="max-width:640px;">
+  <h3 style="font-size:1rem;margin-bottom:1rem;">📖 Homepage — Our Story Snippet</h3>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Section Heading</label>
+    <input type="text" name="home_story_heading" value="{{ settings.home_story_heading }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Paragraph 1</label>
+    <textarea name="home_story_para1" rows="3" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ settings.home_story_para1 }}</textarea>
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Paragraph 2</label>
+    <textarea name="home_story_para2" rows="3" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ settings.home_story_para2 }}</textarea>
+  </div>
+  <div>
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Paragraph 3</label>
+    <textarea name="home_story_para3" rows="3" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ settings.home_story_para3 }}</textarea>
+  </div>
+</div>
+
+<div class="card" style="max-width:640px;">
+  <h3 style="font-size:1rem;margin-bottom:1rem;">🏷️ Homepage — Section Headings</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem;">
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">Products Heading</label>
+      <input type="text" name="home_products_heading" value="{{ settings.home_products_heading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">Products Subheading</label>
+      <input type="text" name="home_products_subheading" value="{{ settings.home_products_subheading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">Boxes Heading</label>
+      <input type="text" name="home_boxes_heading" value="{{ settings.home_boxes_heading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">Boxes Subheading</label>
+      <input type="text" name="home_boxes_subheading" value="{{ settings.home_boxes_subheading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">"Why Us" Heading</label>
+      <input type="text" name="home_why_heading" value="{{ settings.home_why_heading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+    <div>
+      <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:0.4rem;">"Why Us" Subheading</label>
+      <input type="text" name="home_why_subheading" value="{{ settings.home_why_subheading }}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.85rem;">
+    </div>
+  </div>
+</div>
+
+<div class="card" style="max-width:640px;">
+  <h3 style="font-size:1rem;margin-bottom:1rem;">📜 About Page — Farm Story</h3>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Page Title</label>
+    <input type="text" name="about_hero_title" value="{{ settings.about_hero_title }}"
+      style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;">
+  </div>
+  <div style="margin-bottom:1.1rem;">
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Page Subtitle</label>
+    <textarea name="about_hero_subtitle" rows="2" style="width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;">{{ settings.about_hero_subtitle }}</textarea>
+  </div>
+  <div style="background:var(--off);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:0.78rem;color:var(--muted);line-height:1.6;">
+    <strong>Formatting guide</strong> — start a line with <code>## </code> for a big heading, <code>### </code> for a smaller heading, <code>&gt; </code> for a highlighted quote. Leave a blank line between paragraphs.
+  </div>
+  <div>
+    <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem;">Full Story (this is the whole About page body)</label>
+    <textarea name="about_story_body" rows="20" style="width:100%;padding:0.7rem 0.9rem;border:1.5px solid var(--border);border-radius:6px;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.6;resize:vertical;">{{ settings.about_story_body }}</textarea>
+  </div>
+</div>
+
+<button type="submit" class="btn btn-green" style="font-size:0.95rem;padding:0.8rem 2rem;">Save All Website Content</button>
+</form>
+{% endblock %}
